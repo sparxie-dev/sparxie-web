@@ -20,7 +20,7 @@ export interface SiteCopy {
     primaryCta: string;
     secondaryCta: string;
     versionPrefix: string;
-    versionSuffix: string;
+    versionLinkText: string;
     previewAria: string;
   };
   preview: {
@@ -128,8 +128,8 @@ export const COPY: Record<Locale, SiteCopy> = {
         '面向 Windows 平板、掌机与串流设备的极简游戏启动器。内置原神、星铁、绝区零触屏启动与帧率控制，也支持第三方插件和 Sunshine 串流联动。',
       primaryCta: '下载 Windows 版',
       secondaryCta: '阅读文档',
-      versionPrefix: '当前版本',
-      versionSuffix: '，适用于 Windows 10/11（64 位），解压即用，主程序以 GPLv3 开源。',
+      versionPrefix: '支持 64 位 Windows 10/11，解压即用。查看',
+      versionLinkText: '更新内容',
       previewAria: 'Sparxie 桌面端界面预览切换',
     },
     preview: {
@@ -350,8 +350,8 @@ export const COPY: Record<Locale, SiteCopy> = {
         'A minimal native WinUI 3 launcher built for Windows tablets, handhelds, and Sunshine streaming, with built-in support for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and third-party plugins.',
       primaryCta: 'Download for Windows',
       secondaryCta: 'Read Docs',
-      versionPrefix: 'Current release',
-      versionSuffix: 'for Windows 10/11 (64-bit). Portable zip, core licensed under GPLv3.',
+      versionPrefix: 'For 64-bit Windows 10 & 11, portable zip. See',
+      versionLinkText: 'release notes',
       previewAria: 'Sparxie desktop interface preview tabs',
     },
     preview: {

@@ -57,12 +57,10 @@ const currentPath = `${prefix}/`;
           {t.hero.versionPrefix}{' '}
           <a
             href={`${prefix}/changelog/`}
-            class="font-mono-data font-medium text-[var(--spx-accent)] hover:underline"
+            class="font-medium text-[var(--spx-accent)] hover:underline"
           >
-            {LATEST_RELEASE.tag}
+            <span class="font-mono-data">{LATEST_RELEASE.tag}</span> {t.hero.versionLinkText}
           </a>
-          {locale === 'en' ? ' ' : ''}
-          {t.hero.versionSuffix}
         </p>
       </div>
 
