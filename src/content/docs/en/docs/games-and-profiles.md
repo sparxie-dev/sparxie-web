@@ -26,7 +26,7 @@ If you play across multiple server regions or switch between a tablet and a desk
 You can enable borderless window mode, pass custom launch arguments, or override resolution and fullscreen mode.
 
 - **Restored on exit**: Resolution and fullscreen overrides apply only to the current launch. When the game exits, Sparxie restores your original display settings automatically.
-- **Background frame cap**: Lowers the frame rate when you switch away from the game to reduce heat and battery drain.
+- **Background frame cap**: Lowers the frame rate when you switch away from the game to reduce GPU load and power use.
 
 ## Everyday Desktop Behavior
 

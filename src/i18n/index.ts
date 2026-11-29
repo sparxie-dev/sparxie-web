@@ -186,7 +186,7 @@ export const COPY: Record<Locale, SiteCopy> = {
           title: '帧率与画面按需覆盖，退出游戏自动还原',
           body: '原神与星铁支持帧率解锁、后台限帧与进程优先级调整。分辨率和全屏覆盖只在本次启动时生效，游戏退出后会恢复原本设置。',
           points: [
-            '切出游戏窗口自动降低后台帧率，减少平板发热和耗电。',
+            '切出游戏窗口自动降低后台帧率，减少显卡占用与功耗。',
             '原神支持自定义触控界面缩放，平板与小屏设备操作更顺手。',
             '支持无边框窗口与附加启动参数，按不同设备保存独立方案。',
           ],
@@ -408,7 +408,7 @@ export const COPY: Record<Locale, SiteCopy> = {
           title: 'Tune frame rate and display per launch',
           body: 'Unlock FPS, cap background frame rate, and adjust process priority for Genshin Impact and Honkai: Star Rail. Temporary resolution and fullscreen overrides revert automatically when the game exits.',
           points: [
-            'Lower the frame rate automatically in the background to save battery and reduce heat.',
+            'Lower the frame rate automatically in the background to reduce GPU load and power use.',
             'Scale Genshin Impact touch controls so tablets and smaller displays feel comfortable.',
             'Configure borderless mode and extra launch arguments independently for each profile.',
           ],
