@@ -9,17 +9,20 @@ If you use **[Foundation Sunshine](https://github.com/AlkaidLab/foundation-sunsh
 
 ## What Foundation Sunshine Integrates Natively
 
-![Sparxie streaming apps inside Foundation Sunshine](/screenshots/sunshine-apps.webp)
+<img src="/screenshots/sunshine-apps-light.webp" alt="Sparxie streaming apps inside Foundation Sunshine" class="spx-light-only" loading="lazy" />
+<img src="/screenshots/sunshine-apps-dark.webp" alt="Sparxie streaming apps inside Foundation Sunshine" class="spx-dark-only" loading="lazy" />
 
 ### Automatic Game Discovery and Cover Art
 Foundation Sunshine detects your Sparxie installation automatically, scans local game folders across HoYoPlay, Bilibili, Steam, Epic, and official launchers, and creates streaming apps complete with cached official portrait and landscape posters—plus an optional Sparxie badge in the top-right corner. Conflict checks and rollback protection keep your existing `config.json` safe when saving.
 
-![Automatic official 2:3 and 16:9 poster sync with Sparxie badge in Foundation Sunshine](/screenshots/sunshine-covers.webp)
+<img src="/screenshots/sunshine-covers-light.webp" alt="Automatic official poster sync with Sparxie badge in Foundation Sunshine" class="spx-light-only" loading="lazy" />
+<img src="/screenshots/sunshine-covers-dark.webp" alt="Automatic official poster sync with Sparxie badge in Foundation Sunshine" class="spx-dark-only" loading="lazy" />
 
 ### Per-App Touch or Keyboard/Controller Switching
 Inside each Foundation Sunshine app, choose whether that entry uses **Touch** or **Keyboard/Mouse & Controller**.
 
-![Sparxie touch mode and FPS settings inside Foundation Sunshine](/screenshots/sunshine-settings.webp)
+<img src="/screenshots/sunshine-settings-light.webp" alt="Sparxie touch mode and FPS settings inside Foundation Sunshine" class="spx-light-only" loading="lazy" />
+<img src="/screenshots/sunshine-settings-dark.webp" alt="Sparxie touch mode and FPS settings inside Foundation Sunshine" class="spx-dark-only" loading="lazy" />
 
 - In **Touch** mode, Sparxie launches the game with its touch interface enabled.
 - In **Keyboard/Mouse & Controller** mode, Foundation Sunshine tells Sparxie to turn off the touch UI automatically. Genshin Impact and Honkai: Star Rail keep FPS unlocking active, while Zenless Zone Zero skips injection and launches directly.

@@ -62,6 +62,14 @@
   max-width: 100%;
 }
 
+:root[data-theme='dark'] .sl-markdown-content img.spx-light-only {
+  display: none;
+}
+
+:root[data-theme='light'] .sl-markdown-content img.spx-dark-only {
+  display: none;
+}
+
 @media (max-width: 48rem) {
   .sl-markdown-content table {
     display: block;

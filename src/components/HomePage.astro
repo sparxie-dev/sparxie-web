@@ -89,7 +89,83 @@ const currentPath = `${prefix}/`;
                 <div class={reverse ? 'lg:col-span-8 lg:order-2' : 'lg:col-span-8'}>
                   {band.secondaryImage ? (
                     <div class="grid gap-4 sm:grid-cols-2">
-                      <div class="overflow-hidden rounded-2xl border border-[var(--spx-border-strong)] bg-[#14111a] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.6)]">
+                      <div class="overflow-hidden rounded-2xl border border-[var(--spx-border-strong)] bg-[var(--spx-bg-subtle)] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.6)]">
+                        {band.darkImage ? (
+                          <>
+                            <img
+                              src={band.image}
+                              alt={band.imageAlt}
+                              loading="lazy"
+                              data-zoomable
+                              class="block w-full cursor-zoom-in object-cover dark:hidden"
+                            />
+                            <img
+                              src={band.darkImage}
+                              alt={band.imageAlt}
+                              loading="lazy"
+                              data-zoomable
+                              class="hidden w-full cursor-zoom-in object-cover dark:block"
+                            />
+                          </>
+                        ) : (
+                          <img
+                            src={band.image}
+                            alt={band.imageAlt}
+                            loading="lazy"
+                            data-zoomable
+                            class="block w-full cursor-zoom-in object-cover"
+                          />
+                        )}
+                      </div>
+                      <div class="overflow-hidden rounded-2xl border border-[var(--spx-border-strong)] bg-[var(--spx-bg-subtle)] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.6)]">
+                        {band.secondaryDarkImage ? (
+                          <>
+                            <img
+                              src={band.secondaryImage}
+                              alt={band.secondaryImageAlt ?? band.imageAlt}
+                              loading="lazy"
+                              data-zoomable
+                              class="block w-full cursor-zoom-in object-cover dark:hidden"
+                            />
+                            <img
+                              src={band.secondaryDarkImage}
+                              alt={band.secondaryImageAlt ?? band.imageAlt}
+                              loading="lazy"
+                              data-zoomable
+                              class="hidden w-full cursor-zoom-in object-cover dark:block"
+                            />
+                          </>
+                        ) : (
+                          <img
+                            src={band.secondaryImage}
+                            alt={band.secondaryImageAlt ?? band.imageAlt}
+                            loading="lazy"
+                            data-zoomable
+                            class="block w-full cursor-zoom-in object-cover"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  ) : (
+                    <div class="overflow-hidden rounded-2xl border border-[var(--spx-border-strong)] bg-[#14111a] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.6)]">
+                      {band.darkImage ? (
+                        <>
+                          <img
+                            src={band.image}
+                            alt={band.imageAlt}
+                            loading="lazy"
+                            data-zoomable
+                            class="block w-full cursor-zoom-in object-cover dark:hidden"
+                          />
+                          <img
+                            src={band.darkImage}
+                            alt={band.imageAlt}
+                            loading="lazy"
+                            data-zoomable
+                            class="hidden w-full cursor-zoom-in object-cover dark:block"
+                          />
+                        </>
+                      ) : (
                         <img
                           src={band.image}
                           alt={band.imageAlt}
@@ -97,26 +173,7 @@ const currentPath = `${prefix}/`;
                           data-zoomable
                           class="block w-full cursor-zoom-in object-cover"
                         />
-                      </div>
-                      <div class="overflow-hidden rounded-2xl border border-[var(--spx-border-strong)] bg-[#14111a] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.6)]">
-                        <img
-                          src={band.secondaryImage}
-                          alt={band.secondaryImageAlt ?? band.imageAlt}
-                          loading="lazy"
-                          data-zoomable
-                          class="block w-full cursor-zoom-in object-cover"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div class="overflow-hidden rounded-2xl border border-[var(--spx-border-strong)] bg-[#14111a] shadow-[0_24px_60px_-28px_rgba(0,0,0,0.6)]">
-                      <img
-                        src={band.image}
-                        alt={band.imageAlt}
-                        loading="lazy"
-                        data-zoomable
-                        class="block w-full cursor-zoom-in object-cover"
-                      />
+                      )}
                     </div>
                   )}
                 </div>

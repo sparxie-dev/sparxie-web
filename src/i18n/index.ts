@@ -40,8 +40,10 @@ export interface SiteCopy {
       body: string;
       points: string[];
       image: string;
+      darkImage?: string;
       imageAlt: string;
       secondaryImage?: string;
+      secondaryDarkImage?: string;
       secondaryImageAlt?: string;
       linkLabel?: string;
       linkHref?: string;
@@ -203,9 +205,11 @@ export const COPY: Record<Locale, SiteCopy> = {
             '目标帧率可直接跟随串流屏幕刷新率，不同刷新率的平板自动匹配。',
             '横版与竖版封面自动跟随游戏官方海报更新，并可在右上角叠加 Sparxie 标志。',
           ],
-          image: '/screenshots/sunshine-apps.webp',
+          image: '/screenshots/sunshine-apps-light.webp',
+          darkImage: '/screenshots/sunshine-apps-dark.webp',
           imageAlt: 'Foundation Sunshine 中的 Sparxie 串流应用列表',
-          secondaryImage: '/screenshots/sunshine-settings.webp',
+          secondaryImage: '/screenshots/sunshine-settings-light.webp',
+          secondaryDarkImage: '/screenshots/sunshine-settings-dark.webp',
           secondaryImageAlt: 'Foundation Sunshine 中的 Sparxie 触控与帧率设置界面',
           linkLabel: '查看 Foundation Sunshine 深度适配文档',
           linkHref: '/docs/streaming/',
@@ -425,9 +429,11 @@ export const COPY: Record<Locale, SiteCopy> = {
             'Match target FPS to your streamed screen refresh rate automatically across 60Hz, 120Hz, and 144Hz tablets.',
             'Keep official 2:3 and 16:9 game posters updated automatically with an optional Sparxie badge.',
           ],
-          image: '/screenshots/sunshine-apps.webp',
+          image: '/screenshots/sunshine-apps-light.webp',
+          darkImage: '/screenshots/sunshine-apps-dark.webp',
           imageAlt: 'Sparxie streaming apps inside Foundation Sunshine',
-          secondaryImage: '/screenshots/sunshine-settings.webp',
+          secondaryImage: '/screenshots/sunshine-settings-light.webp',
+          secondaryDarkImage: '/screenshots/sunshine-settings-dark.webp',
           secondaryImageAlt: 'Sparxie touch and FPS settings inside Foundation Sunshine',
           linkLabel: 'Read Foundation Sunshine integration guide',
           linkHref: '/en/docs/streaming/',

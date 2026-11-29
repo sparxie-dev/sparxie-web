@@ -9,17 +9,20 @@ description: 在 Sunshine 与其他串流方案中搭配 Sparxie，实现触屏�
 
 ## Foundation Sunshine 深度适配了什么
 
-![Foundation Sunshine 中的 Sparxie 串流应用列表](/screenshots/sunshine-apps.webp)
+<img src="/screenshots/sunshine-apps-light.webp" alt="Foundation Sunshine 中的 Sparxie 串流应用列表" class="spx-light-only" loading="lazy" />
+<img src="/screenshots/sunshine-apps-dark.webp" alt="Foundation Sunshine 中的 Sparxie 串流应用列表" class="spx-dark-only" loading="lazy" />
 
 ### 自动识别游戏与拉取封面
 Foundation Sunshine 会自动检测本机是否安装了 Sparxie，扫描 HoYoPlay、B 服、Steam、Epic 等渠道的游戏安装目录与区服，一键创建串流应用并自动缓存横版与竖版官方游戏海报，还支持在封面右上角自动叠加 Sparxie 标志。写入配置时自带冲突检查和回滚保护，避免误覆盖你原有的设置。
 
-![Foundation Sunshine 自动同步官方横竖版海报与 Sparxie 标志](/screenshots/sunshine-covers.webp)
+<img src="/screenshots/sunshine-covers-light.webp" alt="Foundation Sunshine 自动同步官方海报与 Sparxie 标志" class="spx-light-only" loading="lazy" />
+<img src="/screenshots/sunshine-covers-dark.webp" alt="Foundation Sunshine 自动同步官方海报与 Sparxie 标志" class="spx-dark-only" loading="lazy" />
 
 ### 按应用切换触屏或键鼠手柄模式
 在 Foundation Sunshine 的应用设置里，你可以直接选择这个入口是用 **触屏** 还是 **键鼠/手柄**。
 
-![Foundation Sunshine 中的 Sparxie 触控与帧率设置界面](/screenshots/sunshine-settings.webp)
+<img src="/screenshots/sunshine-settings-light.webp" alt="Foundation Sunshine 中的 Sparxie 触控与帧率设置界面" class="spx-light-only" loading="lazy" />
+<img src="/screenshots/sunshine-settings-dark.webp" alt="Foundation Sunshine 中的 Sparxie 触控与帧率设置界面" class="spx-dark-only" loading="lazy" />
 
 - 选 **触屏** 时，通过 Sparxie 启用游戏内触屏界面。
 - 选 **键鼠/手柄** 时，Foundation Sunshine 会自动告诉 Sparxie 关闭触屏界面。此时原神和星铁依然会保留帧率解锁，绝区零则会跳过注入直接启动游戏。
