@@ -11,7 +11,7 @@ Three games work right out of the box with no extra plugins required:
 | --- | --- | --- | --- |
 | **Genshin Impact** | Supported | 120 FPS default, 10 FPS background | FPS tier mapping and touch UI scaling |
 | **Honkai: Star Rail** | Supported | 120 FPS default, 10 FPS background | Game process priority control |
-| **Zenless Zone Zero** | Supported | Not supported | Verified pinned touch runtime, Steam supported |
+| **Zenless Zone Zero** | Supported | Not needed, built-in unlimited FPS | Verified pinned touch runtime, Steam supported |
 
 ## Multiple Profiles per Game
 
