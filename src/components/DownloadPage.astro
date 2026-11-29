@@ -1,0 +1,110 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import { COPY, localePrefix, type Locale } from '../i18n';
+import { LATEST_RELEASE, formatBytes } from '../data/releases';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = COPY[locale];
+const prefix = localePrefix(locale);
+const currentPath = `${prefix}/download/`;
+---
+
+<MarketingLayout
+  locale={locale}
+  title={t.downloadPage.title}
+  description={t.downloadPage.subtitle}
+  currentPath={currentPath}
+>
+  <section class="mx-auto max-w-4xl px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
+    <h1 class="font-display text-4xl font-bold tracking-[-0.03em] text-[var(--spx-text)]">
+      {t.downloadPage.title}
+    </h1>
+    <p class="mt-3 text-base text-[var(--spx-muted)]">{t.downloadPage.subtitle}</p>
+
+    <!-- Latest release card -->
+    <div class="spx-panel-strong mt-8 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-mono-data text-xs text-[var(--spx-muted)]">{LATEST_RELEASE.date}</p>
+          <h2 class="font-display mt-1 text-2xl font-bold text-[var(--spx-text)]">
+            Sparxie {LATEST_RELEASE.version}
+          </h2>
+          <p class="mt-1.5 text-sm text-[var(--spx-muted)]">
+            {LATEST_RELEASE.summary[locale]}
+          </p>
+        </div>
+
+        <a
+          href={LATEST_RELEASE.asset.downloadUrl}
+          class="spx-btn-primary inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+        >
+          <span>{t.downloadPage.downloadBtn}</span>
+          <span class="font-mono-data text-xs opacity-75">
+            {formatBytes(LATEST_RELEASE.asset.sizeBytes)}
+          </span>
+        </a>
+      </div>
+
+      <div class="mt-6 rounded-xl bg-black/5 p-4 text-xs dark:bg-black/40">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[var(--spx-muted)]">
+          <span class="font-mono-data font-medium">{LATEST_RELEASE.asset.name}</span>
+          <span>{t.downloadPage.shaLabel}</span>
+        </div>
+        <code class="font-mono-data mt-2 block break-all text-[var(--spx-accent)]">
+          {LATEST_RELEASE.asset.sha256}
+        </code>
+      </div>
+    </div>
+
+    <!-- Requirements & Upgrade -->
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <div class="spx-panel rounded-2xl p-6">
+        <h3 class="font-display text-lg font-semibold text-[var(--spx-text)]">
+          {t.downloadPage.requirementsTitle}
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-[var(--spx-muted)]">
+          {
+            t.downloadPage.requirements.map((req) => (
+              <li class="flex gap-2.5">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--spx-accent)]" />
+                <span>{req}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="spx-panel rounded-2xl p-6">
+        <h3 class="font-display text-lg font-semibold text-[var(--spx-text)]">
+          {t.downloadPage.upgradeTitle}
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--spx-muted)]">
+          {t.downloadPage.upgradeBody}
+        </p>
+
+        <a
+          href={`${prefix}/docs/getting-started/`}
+          class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--spx-accent)] hover:underline"
+        >
+          <span>{t.install.docsLink}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a
+        href="https://github.com/sparxie-dev/Sparxie/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm font-semibold text-[var(--spx-accent)] hover:underline"
+      >
+        {t.downloadPage.allReleases} →
+      </a>
+    </div>
+  </section>
+</MarketingLayout>

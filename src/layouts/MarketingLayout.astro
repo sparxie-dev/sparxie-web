@@ -1,0 +1,318 @@
+---
+import '../styles/global.css';
+import { COPY, alternatePath, localePrefix, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  currentPath: string;
+}
+
+const { locale, title, description, currentPath } = Astro.props;
+const t = COPY[locale];
+const prefix = localePrefix(locale);
+const pageTitle = title ? `${title} · Sparxie` : t.siteTitle;
+const pageDescription = description ?? t.siteDescription;
+const altHref = alternatePath(currentPath, locale);
+const canonicalUrl = new URL(currentPath, 'https://sparxie.dev').toString();
+const zhUrl = new URL(locale === 'zh' ? currentPath : altHref, 'https://sparxie.dev').toString();
+const enUrl = new URL(locale === 'en' ? currentPath : altHref, 'https://sparxie.dev').toString();
+---
+
+<!doctype html>
+<html lang={t.lang} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content="https://sparxie.dev/screenshots/home.webp" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem('spx-theme');
+        const theme = saved || 'dark';
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen antialiased selection:bg-[var(--spx-accent-soft)] selection:text-[var(--spx-accent)]">
+    <!-- Subtle top stage vignette (single restrained light source) -->
+    <div
+      class="pointer-events-none fixed inset-x-0 top-0 -z-20 h-[42rem] opacity-70 dark:opacity-100"
+      style="background: radial-gradient(70% 55% at 62% 0%, rgba(var(--spx-accent-rgb), 0.14) 0%, rgba(var(--spx-accent-rgb), 0.02) 55%, transparent 100%);"
+    >
+    </div>
+
+    <header
+      class="sticky top-0 z-40 border-b border-[var(--spx-border)] bg-[var(--spx-bg)]/82 backdrop-blur-xl"
+    >
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <a href={`${prefix}/`} class="group flex items-center gap-2.5">
+          <img
+            src="/images/sparxie-256.png"
+            alt="Sparxie"
+            class="h-8 w-8 rounded-lg transition-transform duration-200 group-hover:scale-105"
+          />
+          <span class="font-display text-lg font-semibold tracking-tight text-[var(--spx-text)]">
+            Sparxie
+          </span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm text-[var(--spx-muted)] md:flex">
+          <a href={`${prefix}/#showcase`} class="transition hover:text-[var(--spx-text)]">
+            {t.nav.features}
+          </a>
+          <a href={`${prefix}/docs/getting-started/`} class="transition hover:text-[var(--spx-text)]">
+            {t.nav.docs}
+          </a>
+          <a href={`${prefix}/download/`} class="transition hover:text-[var(--spx-text)]">
+            {t.nav.download}
+          </a>
+          <a href={`${prefix}/changelog/`} class="transition hover:text-[var(--spx-text)]">
+            {t.nav.changelog}
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a
+            href={altHref}
+            class="rounded-full px-3 py-1.5 text-xs font-medium text-[var(--spx-muted)] transition hover:bg-[var(--spx-surface)] hover:text-[var(--spx-text)]"
+          >
+            {t.nav.switchLang}
+          </a>
+
+          <button
+            id="spx-theme-toggle"
+            type="button"
+            aria-label={t.nav.toggleTheme}
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--spx-muted)] transition hover:bg-[var(--spx-surface)] hover:text-[var(--spx-text)]"
+          >
+            <svg
+              class="hidden h-4 w-4 dark:block"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path
+                d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              ></path>
+            </svg>
+            <svg
+              class="block h-4 w-4 dark:hidden"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a
+            href="https://github.com/sparxie-dev/Sparxie"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--spx-muted)] transition hover:bg-[var(--spx-surface)] hover:text-[var(--spx-text)]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+              ></path>
+            </svg>
+          </a>
+
+          <a
+            href={`${prefix}/download/`}
+            class="spx-btn-primary hidden rounded-full px-4 py-1.5 text-xs font-semibold sm:inline-flex"
+          >
+            {t.nav.downloadCta}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="mt-24 border-t border-[var(--spx-border)]">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="grid gap-8 md:grid-cols-4">
+          <div class="md:col-span-1">
+            <div class="flex items-center gap-2.5">
+              <img src="/images/sparxie-256.png" alt="Sparxie" class="h-7 w-7 rounded-lg" />
+              <span class="font-display text-base font-semibold text-[var(--spx-text)]">Sparxie</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--spx-muted)]">
+              {t.footer.tagline}
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--spx-muted)]">
+              {t.footer.product}
+            </h3>
+            <ul class="mt-3 space-y-2 text-sm text-[var(--spx-muted)]">
+              <li>
+                <a href={`${prefix}/download/`} class="transition hover:text-[var(--spx-accent)]">
+                  {t.nav.download}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`${prefix}/docs/getting-started/`}
+                  class="transition hover:text-[var(--spx-accent)]"
+                >
+                  {t.nav.docs}
+                </a>
+              </li>
+              <li>
+                <a href={`${prefix}/changelog/`} class="transition hover:text-[var(--spx-accent)]">
+                  {t.nav.changelog}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--spx-muted)]">
+              {t.footer.ecosystem}
+            </h3>
+            <ul class="mt-3 space-y-2 text-sm text-[var(--spx-muted)]">
+              <li>
+                <a
+                  href="https://github.com/sparxie-dev/Sparxie"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition hover:text-[var(--spx-accent)]"
+                >
+                  sparxie-dev/Sparxie
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/sparxie-dev/plugin-template"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition hover:text-[var(--spx-accent)]"
+                >
+                  plugin-template
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/sparxie-dev/plugin-tools"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition hover:text-[var(--spx-accent)]"
+                >
+                  plugin-tools
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--spx-muted)]">
+              {t.footer.legal}
+            </h3>
+            <ul class="mt-3 space-y-2 text-sm text-[var(--spx-muted)]">
+              <li>
+                <a
+                  href={`${prefix}/docs/license-and-safety/`}
+                  class="transition hover:text-[var(--spx-accent)]"
+                >
+                  {t.legal.readMore}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/sparxie-dev/Sparxie/issues"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition hover:text-[var(--spx-accent)]"
+                >
+                  GitHub Issues
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-[var(--spx-border)] pt-6 text-xs leading-relaxed text-[var(--spx-muted)]">
+          <p>{t.footer.disclaimer}</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Click-to-zoom lightbox for inspecting high-DPI screenshots -->
+    <div
+      id="spx-lightbox"
+      class="fixed inset-0 z-50 hidden cursor-zoom-out items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-8"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+    >
+      <img
+        id="spx-lightbox-img"
+        src=""
+        alt=""
+        class="max-h-[92vh] max-w-[94vw] rounded-xl border border-white/15 shadow-2xl"
+      />
+    </div>
+
+    <script is:inline>
+      document.getElementById('spx-theme-toggle')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        const next = isDark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('spx-theme', next);
+      });
+
+      const lb = document.getElementById('spx-lightbox');
+      const lbImg = document.getElementById('spx-lightbox-img');
+      document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (target instanceof HTMLImageElement && target.hasAttribute('data-zoomable')) {
+          if (lb && lbImg) {
+            lbImg.src = target.currentSrc || target.src;
+            lbImg.alt = target.alt;
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+          }
+        }
+      });
+      lb?.addEventListener('click', () => {
+        lb.classList.add('hidden');
+        lb.classList.remove('flex');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb && !lb.classList.contains('hidden')) {
+          lb.classList.add('hidden');
+          lb.classList.remove('flex');
+        }
+      });
+    </script>
+  </body>
+</html>
