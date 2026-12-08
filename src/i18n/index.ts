@@ -6,6 +6,7 @@ export interface SiteCopy {
   siteDescription: string;
   nav: {
     features: string;
+    plugins: string;
     docs: string;
     download: string;
     changelog: string;
@@ -33,6 +34,13 @@ export interface SiteCopy {
       accentRgb: string;
     }[];
   };
+  highlights: {
+    title: string;
+    items: {
+      title: string;
+      detail: string;
+    }[];
+  };
   showcase: {
     title: string;
     bands: {
@@ -47,6 +55,8 @@ export interface SiteCopy {
       secondaryImageAlt?: string;
       linkLabel?: string;
       linkHref?: string;
+      secondaryLinkLabel?: string;
+      secondaryLinkHref?: string;
     }[];
   };
   setups: {
@@ -99,6 +109,42 @@ export interface SiteCopy {
     viewOnGithub: string;
     downloadZip: string;
   };
+  pluginsPage: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    searchLabel: string;
+    filterAll: string;
+    countSingular: string;
+    countPlural: string;
+    syncedNote: string;
+    installHint: string;
+    disclaimerTitle: string;
+    disclaimerBody: string;
+    submitTitle: string;
+    submitBody: string;
+    submitCta: string;
+    docsCta: string;
+    emptyTitle: string;
+    emptyBody: string;
+    noResults: string;
+    downloadBtn: string;
+    releaseLink: string;
+    repoLink: string;
+    homepageLink: string;
+    copySha: string;
+    copiedSha: string;
+    zipShaLabel: string;
+    dllShaLabel: string;
+    manifestShaLabel: string;
+    capabilitiesLabel: string;
+    authorLabel: string;
+    licenseLabel: string;
+    updatedLabel: string;
+    privacyLabel: string;
+    authorNote: string;
+    capLabels: Record<string, string>;
+  };
   footer: {
     tagline: string;
     product: string;
@@ -111,11 +157,12 @@ export interface SiteCopy {
 export const COPY: Record<Locale, SiteCopy> = {
   zh: {
     lang: 'zh-CN',
-    siteTitle: 'Sparxie — 面向触屏与串流设备的 Windows 游戏启动器',
+    siteTitle: 'Sparxie — PC 画质与原生触屏体验的 Windows 游戏启动器',
     siteDescription:
-      'Sparxie 是基于 WinUI 3 的 Windows 游戏启动器，支持原神、崩坏：星穹铁道、绝区零与第三方插件游戏的触屏模式启动、帧率解锁与 Sunshine 串流集成。',
+      'Sparxie 把主力电脑的 PC 画质串流到平板或手机，直接使用游戏原生触屏操作。开箱支持原神、崩坏：星穹铁道、绝区零，也兼容第三方插件与 Sunshine 串流。',
     nav: {
       features: '特性',
+      plugins: '插件列表',
       docs: '文档',
       download: '下载',
       changelog: '更新日志',
@@ -124,10 +171,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       toggleTheme: '切换主题',
     },
     hero: {
-      headline: '打开，切服，',
-      headlineAccent: '直接触屏开玩。',
+      headline: 'PC 画质，',
+      headlineAccent: '原生触屏开玩。',
       subtitle:
-        '面向 Windows 平板、掌机与串流设备的极简游戏启动器。内置原神、星铁、绝区零触屏启动与帧率控制，也支持第三方插件和 Sunshine 串流联动。',
+        '把主力电脑的 PC 端画质串流到平板或手机，直接用游戏自带的触屏界面操作，告别移动端画质缩水与虚拟手柄。开箱支持原神、星铁、绝区零，也兼容第三方插件与 Windows 平板、掌机。',
       primaryCta: '下载 Windows 版',
       secondaryCta: '阅读文档',
       versionPrefix: '支持 64 位 Windows 10/11，解压即用。查看',
@@ -170,6 +217,26 @@ export const COPY: Record<Locale, SiteCopy> = {
         },
       ],
     },
+    highlights: {
+      title: 'PC 画质与触屏手感，不再二选一',
+      items: [
+        {
+          title: '完整的 PC 端画质与细节',
+          detail:
+            '画面由主力电脑渲染，在平板或手机上也能享受 PC 端分辨率、视距与光影细节，不必妥协于移动端降质版本。',
+        },
+        {
+          title: '游戏原生的触屏操作',
+          detail:
+            '直接调出 PC 版内置的触控界面，指尖点按与滑动自然跟手，不需要在画面上贴一层虚拟手柄。',
+        },
+        {
+          title: '触屏与桌面互不打扰',
+          detail:
+            '为串流单独设定的分辨率和全屏会在游戏退出后自动还原，下次坐回电脑前依然是熟悉的键鼠设置。',
+        },
+      ],
+    },
     showcase: {
       title: '没有多余菜单，每项控制都在手边',
       bands: [
@@ -198,11 +265,11 @@ export const COPY: Record<Locale, SiteCopy> = {
           linkHref: '/docs/games-and-profiles/',
         },
         {
-          title: '与 Foundation Sunshine 深度整合，串流体验一步到位',
-          body: '如果你使用 Foundation Sunshine 串流游戏，所有 Sparxie 能力都已原生接入其 Web 控制台。你可以直接在浏览器里识别本机游戏、选择触控或键鼠手柄模式、同步官方横竖版海报，并在游戏退出后自动还原画面设置。',
+          title: '串流保留 PC 画质，原生适配 Foundation Sunshine',
+          body: '用主力电脑跑满 PC 端分辨率与画质，再串流到平板或手机上直接用原生触屏游玩。配合 Foundation Sunshine，所有 Sparxie 功能都已原生接入控制台，在浏览器里就能扫描游戏、切换操作模式并自动还原画面设置。',
           points: [
-            '同一款游戏可按需选择触控或键鼠与手柄启动，兼顾平板串流与桌面游玩。',
-            '目标帧率可直接跟随串流屏幕刷新率，不同刷新率的平板自动匹配。',
+            '直接启用游戏自带的触屏布局，告别移动端画质缩水和虚拟手柄遮挡。',
+            '同一款游戏可按需选择触控或键鼠与手柄启动，目标帧率自动跟随平板刷新率。',
             '横版与竖版封面自动跟随游戏官方海报更新，并可在右上角叠加 Sparxie 标志。',
           ],
           image: '/screenshots/sunshine-apps-light.webp',
@@ -224,8 +291,10 @@ export const COPY: Record<Locale, SiteCopy> = {
           ],
           image: '/screenshots/plugins.webp',
           imageAlt: 'Sparxie 第三方游戏插件管理抽屉',
-          linkLabel: '查看插件使用与开发文档',
-          linkHref: '/docs/plugins/',
+          linkLabel: '浏览插件列表',
+          linkHref: '/plugins/',
+          secondaryLinkLabel: '插件使用与开发文档',
+          secondaryLinkHref: '/docs/plugins/',
         },
       ],
     },
@@ -235,7 +304,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           device: '游戏串流',
           detail:
-            '把主力 PC 游戏串流到平板或手机游玩。原生深度适配 Foundation Sunshine，在控制台就能切触屏或键鼠、同步封面并自动还原画质。',
+            '把主力电脑的 PC 画质串流到平板或手机，直接用游戏原生触屏游玩。原生深度适配 Foundation Sunshine，在控制台就能切触屏或键鼠、同步封面并自动还原画面设置。',
           linkLabel: '查看串流适配说明',
           linkHref: '/docs/streaming/',
         },
@@ -324,6 +393,50 @@ export const COPY: Record<Locale, SiteCopy> = {
       viewOnGithub: '在 GitHub 查看 Release',
       downloadZip: '下载此版本',
     },
+    pluginsPage: {
+      title: '第三方插件列表',
+      subtitle: '浏览社区作者维护的第三方游戏插件，查看说明、下载压缩包并核对 SHA-256。',
+      searchPlaceholder: '搜索游戏名、插件名或作者…',
+      searchLabel: '搜索插件',
+      filterAll: '全部',
+      countSingular: '个插件',
+      countPlural: '个插件',
+      syncedNote: '已同步最新索引',
+      installHint:
+        '下载压缩包后，在 Sparxie 的「应用设置 → 第三方游戏插件」拖入文件，核对哈希并确认启用。',
+      disclaimerTitle: '启用前请先了解风险',
+      disclaimerBody:
+        '以下插件均由第三方作者独立开发和托管，未经 Sparxie 官方审计，也没有沙箱隔离。启用后会随游戏以管理员权限运行原生代码，请只下载你信任作者发布的版本。',
+      submitTitle: '想收录你的插件？',
+      submitBody: '使用官方插件模板发布 GitHub Release 后，即可向插件索引仓提交 Pull Request。',
+      submitCta: '前往索引仓提交',
+      docsCta: '查看插件文档',
+      emptyTitle: '暂时还没有收录的插件',
+      emptyBody: '社区插件索引已经就绪。你可以先阅读插件说明，或向索引仓提交第一个社区插件。',
+      noResults: '没有找到匹配的插件，换个关键词试试。',
+      downloadBtn: '下载插件包',
+      releaseLink: '发布页',
+      repoLink: '源码仓库',
+      homepageLink: '主页',
+      copySha: '复制',
+      copiedSha: '已复制',
+      zipShaLabel: '压缩包 SHA-256',
+      dllShaLabel: 'module.dll SHA-256',
+      manifestShaLabel: 'plugin.json SHA-256',
+      capabilitiesLabel: '声明的能力',
+      authorLabel: '作者',
+      licenseLabel: '许可',
+      updatedLabel: '更新于',
+      privacyLabel: '数据与联网',
+      authorNote: '以上内容由插件作者自行填写，未经 Sparxie 验证。',
+      capLabels: {
+        injects: '注入游戏进程',
+        createsProcess: '插件拉起游戏',
+        needsArgs: '使用启动参数',
+        hotParams: '运行中调帧率',
+        disableTouchUi: '支持切回键鼠',
+      },
+    },
     footer: {
       tagline: '面向触屏与串流设备的 Windows 游戏启动器（WinUI 3）。',
       product: '产品',
@@ -335,11 +448,12 @@ export const COPY: Record<Locale, SiteCopy> = {
   },
   en: {
     lang: 'en',
-    siteTitle: 'Sparxie — Touch & Streaming-First Windows Game Launcher',
+    siteTitle: 'Sparxie — PC Visuals with Native Touch Controls on Windows',
     siteDescription:
-      'Sparxie is a native WinUI 3 Windows game launcher for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and third-party plugin games with touch-mode launch, FPS unlock, and Sunshine integration.',
+      'Sparxie streams full PC graphics from your desktop to a tablet or phone with each game’s native touch controls. Built-in support for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Sunshine streaming, and third-party plugins.',
     nav: {
       features: 'Features',
+      plugins: 'Plugins',
       docs: 'Docs',
       download: 'Download',
       changelog: 'Changelog',
@@ -348,10 +462,10 @@ export const COPY: Record<Locale, SiteCopy> = {
       toggleTheme: 'Toggle theme',
     },
     hero: {
-      headline: 'Pick a profile.',
-      headlineAccent: 'Play straight in touch mode.',
+      headline: 'PC visuals.',
+      headlineAccent: 'Native touch controls.',
       subtitle:
-        'A minimal native WinUI 3 launcher built for Windows tablets, handhelds, and Sunshine streaming, with built-in support for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and third-party plugins.',
+        'Stream full PC graphics to your tablet or phone and play with each game’s native touch interface instead of downgraded mobile builds or virtual gamepads. Works out of the box for Genshin Impact, Honkai: Star Rail, and Zenless Zone Zero, and supports third-party plugins as well as Windows tablets and handhelds.',
       primaryCta: 'Download for Windows',
       secondaryCta: 'Read Docs',
       versionPrefix: 'For 64-bit Windows 10 & 11, portable zip. See',
@@ -394,6 +508,26 @@ export const COPY: Record<Locale, SiteCopy> = {
         },
       ],
     },
+    highlights: {
+      title: 'PC graphics and touch comfort, without compromise',
+      items: [
+        {
+          title: 'Full PC graphics and detail',
+          detail:
+            'Let your desktop PC handle all the rendering so your tablet or phone shows desktop resolution, draw distance, and lighting instead of downgraded mobile graphics.',
+        },
+        {
+          title: 'Native in-game touch controls',
+          detail:
+            'Use the touch interface built into the PC version for responsive taps and gestures, without covering the screen in a virtual gamepad overlay.',
+        },
+        {
+          title: 'Touch and desktop stay separate',
+          detail:
+            'Resolution and fullscreen overrides revert automatically when you exit, leaving your regular keyboard and controller setup untouched.',
+        },
+      ],
+    },
     showcase: {
       title: 'Zero clutter, every control within thumb reach',
       bands: [
@@ -422,11 +556,11 @@ export const COPY: Record<Locale, SiteCopy> = {
           linkHref: '/en/docs/games-and-profiles/',
         },
         {
-          title: 'Deep native integration with Foundation Sunshine',
-          body: 'If you stream with Foundation Sunshine, Sparxie is built directly into its Web UI. Detect installed games, choose Touch or Keyboard/Controller per app, sync official portrait and landscape cover art, and restore display settings automatically once the game exits.',
+          title: 'Stream full PC visuals, natively integrated with Foundation Sunshine',
+          body: 'Run games at desktop resolution and graphics settings on your PC, then play on a tablet or phone with native touch controls. With Foundation Sunshine, every Sparxie option lives right inside its Web UI for automatic game detection, input switching, and display restore.',
           points: [
-            'Pick Touch or Keyboard/Controller per game entry to cover both tablet streaming and desktop play.',
-            'Match target FPS to your streamed screen refresh rate automatically across 60Hz, 120Hz, and 144Hz tablets.',
+            'Play with each game’s own touch interface instead of downgraded mobile clients or virtual gamepad overlays.',
+            'Switch between Touch and Keyboard/Controller per entry, and match target FPS to your tablet’s refresh rate automatically.',
             'Keep official 2:3 and 16:9 game posters updated automatically with an optional Sparxie badge.',
           ],
           image: '/screenshots/sunshine-apps-light.webp',
@@ -448,8 +582,10 @@ export const COPY: Record<Locale, SiteCopy> = {
           ],
           image: '/screenshots/plugins.webp',
           imageAlt: 'Sparxie third-party game plugins drawer',
-          linkLabel: 'Read plugin guide & developer docs',
-          linkHref: '/en/docs/plugins/',
+          linkLabel: 'Browse plugin directory',
+          linkHref: '/en/plugins/',
+          secondaryLinkLabel: 'Plugin guide & developer docs',
+          secondaryLinkHref: '/en/docs/plugins/',
         },
       ],
     },
@@ -459,7 +595,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           device: 'Game Streaming',
           detail:
-            'Stream from your desktop PC to a tablet or phone. Natively integrated with Foundation Sunshine for per-app touch switching, cover sync, and display restore.',
+            'Stream desktop-grade visuals from your main PC to a tablet or phone and play with native touch controls. Natively integrated with Foundation Sunshine for per-app input switching, cover sync, and automatic display restore.',
           linkLabel: 'Read streaming guide',
           linkHref: '/en/docs/streaming/',
         },
@@ -547,6 +683,53 @@ export const COPY: Record<Locale, SiteCopy> = {
       subtitle: 'Release history, highlights, and downloads for Sparxie Launcher.',
       viewOnGithub: 'View Release on GitHub',
       downloadZip: 'Download ZIP',
+    },
+    pluginsPage: {
+      title: 'Community Plugins',
+      subtitle:
+        'Browse third-party game plugins maintained by community authors, download archives, and verify SHA-256 checksums.',
+      searchPlaceholder: 'Search by game, plugin name, or author…',
+      searchLabel: 'Search plugins',
+      filterAll: 'All',
+      countSingular: 'plugin',
+      countPlural: 'plugins',
+      syncedNote: 'Synced with latest index',
+      installHint:
+        'After downloading a ZIP, open Sparxie Settings → Third-Party Game Plugins, drop it in, verify the hashes, and enable it.',
+      disclaimerTitle: 'Review the risks before enabling',
+      disclaimerBody:
+        'Every plugin listed here is built and hosted independently by third-party authors. Plugins are not audited by Sparxie, have no sandbox, and run native code with administrator privileges during gameplay. Only install releases from authors you trust.',
+      submitTitle: 'Want to list your plugin?',
+      submitBody:
+        'Build with the official plugin template, publish a GitHub Release, and open a Pull Request to the registry repository.',
+      submitCta: 'Submit on GitHub',
+      docsCta: 'Read plugin guide',
+      emptyTitle: 'No plugins listed yet',
+      emptyBody:
+        'The community plugin registry is live and ready. Read the plugin guide or open a Pull Request to list the first plugin.',
+      noResults: 'No plugins match your search. Try a different keyword.',
+      downloadBtn: 'Download ZIP',
+      releaseLink: 'Release',
+      repoLink: 'Repository',
+      homepageLink: 'Homepage',
+      copySha: 'Copy',
+      copiedSha: 'Copied',
+      zipShaLabel: 'ZIP SHA-256',
+      dllShaLabel: 'module.dll SHA-256',
+      manifestShaLabel: 'plugin.json SHA-256',
+      capabilitiesLabel: 'Declared capabilities',
+      authorLabel: 'Author',
+      licenseLabel: 'License',
+      updatedLabel: 'Updated',
+      privacyLabel: 'Data & network',
+      authorNote: 'Details are provided by the plugin author and not verified by Sparxie.',
+      capLabels: {
+        injects: 'Injects into game',
+        createsProcess: 'Launches game',
+        needsArgs: 'Uses launch args',
+        hotParams: 'Live FPS tuning',
+        disableTouchUi: 'Supports desktop mode',
+      },
     },
     footer: {
       tagline: 'Touch & streaming-first Windows game launcher built with WinUI 3.',

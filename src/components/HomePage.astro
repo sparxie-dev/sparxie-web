@@ -71,6 +71,30 @@ const currentPath = `${prefix}/`;
     </div>
   </section>
 
+  <!-- Core Value: PC Visuals + Native Touch Controls -->
+  <section class="border-t border-[var(--spx-border)] bg-[var(--spx-bg-subtle)] px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-6xl">
+      <h2
+        class="font-display max-w-2xl text-2xl font-bold tracking-[-0.025em] text-[var(--spx-text)] sm:text-3xl"
+      >
+        {t.highlights.title}
+      </h2>
+
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        {
+          t.highlights.items.map((item) => (
+            <div class="border-t border-[var(--spx-border-strong)] pt-5">
+              <h3 class="font-display text-lg font-semibold text-[var(--spx-text)]">
+                {item.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-[var(--spx-muted)]">{item.detail}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- Chapter 1: Alternating Real-Screenshot Showcase -->
   <section id="showcase" class="border-t border-[var(--spx-border)] px-4 py-20 sm:px-6 lg:py-28">
     <div class="mx-auto max-w-7xl">
@@ -199,13 +223,24 @@ const currentPath = `${prefix}/`;
                   </ul>
 
                   {band.linkHref && band.linkLabel && (
-                    <a
-                      href={band.linkHref}
-                      class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--spx-accent)] transition hover:underline"
-                    >
-                      <span>{band.linkLabel}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
+                    <div class="mt-6 flex flex-wrap items-center gap-5">
+                      <a
+                        href={band.linkHref}
+                        class="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--spx-accent)] transition hover:underline"
+                      >
+                        <span>{band.linkLabel}</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                      {band.secondaryLinkHref && band.secondaryLinkLabel && (
+                        <a
+                          href={band.secondaryLinkHref}
+                          class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--spx-muted)] transition hover:text-[var(--spx-text)] hover:underline"
+                        >
+                          <span>{band.secondaryLinkLabel}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </div>

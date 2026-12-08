@@ -1,9 +1,15 @@
 ---
 title: Streaming & Foundation Sunshine Integration
-description: Use Sparxie with Sunshine and other streaming tools for automatic touch/KBM switching, refresh-rate matching, and display restore.
+description: Stream full PC visuals to a tablet or phone with native touch controls, plus automatic display restore with Foundation Sunshine.
 ---
 
-Streaming games from a desktop PC to a tablet or phone is one of the most common ways to use Sparxie. It works primarily with **Sunshine**, and also fits any streaming tool that supports custom launch commands.
+Streaming PC games from your desktop to a tablet or phone while playing with each game’s own touch interface is the core way people use Sparxie. It works primarily with **Sunshine**, and also fits any streaming tool that supports custom launch commands.
+
+## Why Stream with Sparxie: PC Visuals with Native Touch
+
+- **Keep full PC graphics**: Your desktop PC handles the rendering, so your tablet or phone shows PC-level resolution, draw distance, and lighting instead of a downgraded mobile build.
+- **Play with native touch controls**: Sparxie launches the touch layout built into the PC game so taps, camera movement, and skills feel natural, without floating a virtual gamepad over the screen.
+- **Keep desktop play untouched**: Resolution, fullscreen, and graphics overrides applied during streaming revert automatically when the game exits, leaving your desk setup unchanged.
 
 If you use **[Foundation Sunshine](https://github.com/AlkaidLab/foundation-sunshine)**, Sparxie is integrated natively into its Web UI. You can add games, switch between touch and keyboard/controller input, and tune display settings in one place without bouncing back and forth between apps.
 
