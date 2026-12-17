@@ -24,10 +24,78 @@ export interface ReleaseEntry {
 
 export const RELEASES: ReleaseEntry[] = [
   {
+    version: '0.4.0',
+    tag: 'v0.4.0',
+    date: '2026-12-17',
+    isLatest: true,
+    summary: {
+      zh: '接入多源自动差分更新与社区插件市场，新增浅色/深色主题、自定义背景、游戏时长双口径统计（支持 Starward 只读同步）、绝区零触屏布局同步与 sparxie:// 外部唤起；同步 HoyoTouchCore 上游适配原神 7.3.0，并修复动态背景显存泄漏。',
+      en: 'Adds multi-source delta auto-updates, community plugin directory, light/dark themes, custom backgrounds, dual playtime tracking with read-only Starward sync, ZZZ mobile touch layout sync, sparxie:// deep links, Genshin Impact 7.3.0 pattern updates, and dynamic background VRAM leak fixes.',
+    },
+    highlights: {
+      zh: [
+        '新增多源自动更新与 HDiffPatch 目录级差分升级，支持正式版 / 预览版通道切换与独立更新弹窗',
+        '内置社区插件市场，支持在线浏览、多源校验下载与运行中游戏实时校验',
+        '支持跟随系统 / 浅色 / 深色主题切换、自定义单张静态或动态背景与浅色背景对比度自适应',
+        '新增 60 秒心跳计时与可选 Starward 联动，支持只读同步本机 Starward 总时长并区分「触屏时间 / 总时间」',
+        '支持绝区零移动端自定义触屏布局导出、跨 UID 合并覆盖及跨配置按分辨率自动同步，并新增 sparxie:// 协议外部唤起',
+        '同步 HoyoTouchCore 上游至 5ba5218 适配原神 7.3.0，修复动态背景循环显存泄漏并在最小化 / 全屏遮挡时自动释放',
+      ],
+      en: [
+        'Multi-source auto-updates with HDiffPatch directory-level delta patches, stable/preview channels, and a dedicated update dialog',
+        'Built-in community plugin marketplace with verified multi-source downloads and active-game safety checks',
+        'System/light/dark theme switching, custom static or animated backgrounds, and adaptive contrast on light backgrounds',
+        'Built-in 60-second heartbeat playtime tracking with optional Starward integration and read-only Starward total playtime sync',
+        'Zenless Zone Zero mobile touch layout export, cross-UID merge, per-resolution auto-sync, and sparxie:// URL protocol launch',
+        'Synced upstream HoyoTouchCore (5ba5218) for Genshin Impact 7.3.0 and fixed dynamic background VRAM leaks with fullscreen occlusion release',
+      ],
+    },
+    asset: {
+      name: 'Sparxie-desktop-0.4.0-win-x64.zip',
+      sizeBytes: 88065058,
+      downloadUrl:
+        'https://github.com/sparxie-dev/Sparxie/releases/download/v0.4.0/Sparxie-desktop-0.4.0-win-x64.zip',
+      sha256: '7939C5A154E5335F3AAA3ADFB86F850F0ED0CA99CA2A2EFFB98B439542A3AE1F',
+    },
+    releaseUrl: 'https://github.com/sparxie-dev/Sparxie/releases/tag/v0.4.0',
+  },
+  {
+    version: '0.3.0',
+    tag: 'v0.3.0',
+    date: '2026-12-04',
+    summary: {
+      zh: '绝区零升级到 Runtime v2.1.0，支持 PC / 触屏布局热切换；新增“取消启动”；重构游戏分辨率覆盖的恢复机制，绝区零改走启动参数。',
+      en: 'Upgrades Zenless Zone Zero Runtime to v2.1.0 with live PC/touch layout switching, adds Cancel Launch, and overhauls resolution override recovery using launch arguments for ZZZ.',
+    },
+    highlights: {
+      zh: [
+        '绝区零 Runtime 升级到 v2.1.0，游戏运行中可在主页直接热切换 PC（键鼠）/ 触屏布局，无需重启游戏',
+        '新增“取消启动游戏”，等待 Steam 确认期间可随时中止会话并清晰提示已取消',
+        'Broker gRPC 新增 SetLayoutMode 与 CancelSession 接口，方便外部启动器集成',
+        '绝区零分辨率 / 全屏覆盖改走 Unity 启动参数，原神 / 星铁注册表恢复改为三方比对，避免覆盖游戏内修改',
+        '托盘右键菜单改为跟随系统主题并实时更新，Broker 版本号改为读取程序集版本',
+      ],
+      en: [
+        'Upgraded Zenless Zone Zero Runtime to v2.1.0 with live PC (keyboard/mouse) and touch layout switching during gameplay',
+        'Added Cancel Launch to abort pending Steam confirmation sessions cleanly without waiting for timeout',
+        'Added SetLayoutMode and CancelSession Broker gRPC methods for external launcher integrations',
+        'Switched ZZZ resolution/fullscreen overrides to Unity launch arguments and upgraded Genshin/HSR registry restore to three-way diffing',
+        'Updated tray context menu to follow system theme dynamically and aligned Broker version with assembly version',
+      ],
+    },
+    asset: {
+      name: 'Sparxie-desktop-0.3.0-win-x64.zip',
+      sizeBytes: 86434257,
+      downloadUrl:
+        'https://github.com/sparxie-dev/Sparxie/releases/download/v0.3.0/Sparxie-desktop-0.3.0-win-x64.zip',
+      sha256: '43FF7A23CCA7313D30AF5DD040C66F5B7E09172519CCC0024C99A35B1D92ACE2',
+    },
+    releaseUrl: 'https://github.com/sparxie-dev/Sparxie/releases/tag/v0.3.0',
+  },
+  {
     version: '0.2.1',
     tag: 'v0.2.1',
     date: '2026-11-26',
-    isLatest: true,
     summary: {
       zh: '修复纯触屏启动与管理员选择器问题、增强配置容错，并统一顶层 disableTouchUi 开关与插件 ABI 1.1 支持。',
       en: 'Fixes touch-only launch and elevated file picker issues, strengthens per-profile config recovery, and adds unified top-level disableTouchUi with Plugin ABI 1.1.',
